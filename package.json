@@ -1,0 +1,47 @@
+{
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "fflate": "^0.8.4",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-markdown": "^6.5.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.5",
+    "dompurify": "^3.5.2",
+    "lib0": "^0.2.121",
+    "marked": "^18.4.4",
+    "ws": "^8.23.4",
+    "y-codemirror.next": "^0.3.6",
+    "y-protocols": "^1.0.7",
+    "yjs": "^13.6.33"
+  },
+  "name": "nexus",
+  "version": "0.3.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "esbuild writer.js --bundle --format=esm --outfile=writer.bundle.js --minify",
+    "test": "node test.mjs && node migration.test.mjs && node browser.test.mjs && node restart.test.mjs && node collaboration.test.mjs",
+    "backup": "node backup.mjs backup",
+    "restore": "node backup.mjs restore",
+    "package": "node package-app.mjs",
+    "lint": "eslint .",
+    "accessibility": "node accessibility.test.mjs",
+    "format": "prettier --write \"*.js\" \"*.mjs\" index.html style.css package.json",
+    "soak": "node soak.test.mjs",
+    "verify": "npm run build && npm run lint && npm test && npm run accessibility && npm run volume && npm run package && node package.test.mjs",
+    "tour": "node tour.mjs",
+    "volume": "node volume.test.mjs"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  }
+}

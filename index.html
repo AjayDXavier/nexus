@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nexus · Studio</title>
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="icon" href="/mark.svg" />
+  </head>
+  <body>
+    <section id="gate" hidden>
+      <div class="intro">
+        <div class="brand"><img src="/mark.svg" alt="" />Nexus</div>
+        <div>
+          <small>YOUR TEAM WORKSPACE</small>
+          <h1>One place to<br />work together.</h1>
+          <p>Plan tasks, write together, and share the files and conversations behind your work.</p>
+        </div>
+        <div class="art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <article>
+        <div class="brand"><img src="/mark.svg" alt="" />Nexus</div>
+        <h2 id="welcome">Create your account</h2>
+        <p>Join Studio on this computer.</p>
+        <form id="auth">
+          <label
+            >Username<input
+              name="name"
+              required
+              minlength="2"
+              maxlength="24"
+              placeholder="Your username"
+              autocomplete="username"
+          /></label>
+          <label
+            >Password<input
+              name="password"
+              required
+              type="password"
+              minlength="8"
+              maxlength="128"
+              placeholder="8 characters minimum"
+              autocomplete="new-password"
+          /></label>
+          <button class="primary" id="submitAuth">Create account</button>
+        </form>
+        <button id="switch">Already registered? Sign in</button>
+      </article>
+    </section>
+    <div id="shell" hidden>
+      <aside>
+        <div class="brand"><img src="/mark.svg" alt="" />Nexus</div>
+        <div class="space-picker">
+          <select id="spaces" aria-label="Workspace"></select
+          ><button id="create" title="Create workspace" aria-label="Create workspace">+</button>
+        </div>
+        <div id="tools">
+          <button id="personal">My work</button
+          ><button id="find" title="Search workspace (Ctrl+K)">Search <kbd>Ctrl K</kbd></button
+          ><button id="inbox">Inbox <em></em></button
+          ><button id="learnButton" aria-expanded="false" aria-controls="learn">
+            Learn Nexus <span>?</span>
+          </button>
+        </div>
+        <small>WORKSPACE</small>
+        <nav></nav>
+        <footer>
+          <button id="user" title="Account and appearance"></button><button id="logout">Sign out</button>
+        </footer>
+      </aside>
+      <main>
+        <header>
+          <span id="spaceName"></span> / <strong id="crumb"></strong
+          ><button id="online" title="Connected to this workspace"></button
+          ><span id="sync">Connecting</span>
+        </header>
+        <div class="wrap">
+          <div class="row">
+            <h1 id="heading"></h1>
+            <button class="primary" id="add"></button>
+          </div>
+          <div id="toolbar">
+            <input id="search" type="search" aria-label="Search current view" />
+            <select id="filter" aria-label="Filter tasks">
+              <option value="">All tasks</option>
+              <option value="mine">Assigned to me</option>
+              <option value="high">High priority</option>
+              <option value="late">Overdue</option>
+              <option value="free">Unassigned</option>
+            </select>
+            <select id="channels" aria-label="Chat channel" hidden></select>
+            <button id="trash" hidden>Trash</button><span id="progress"></span>
+          </div>
+          <div id="layouts" role="group" aria-label="Task view">
+            <button data-layout="board">Board</button
+            ><button data-layout="agenda" id="agenda">Agenda</button
+            ><button data-layout="calendar">Calendar</button>
+          </div>
+          <section id="fileTools" hidden>
+            <button id="drop">Drop files here or choose files · 5 MB each</button>
+            <output id="uploadStatus" role="status"></output>
+            <div>
+              <select id="fileType" aria-label="File type">
+                <option value="">All files</option>
+                <option>Image</option>
+                <option>Text</option>
+                <option>Other</option>
+              </select>
+              <select id="fileOrder" aria-label="Sort files">
+                <option value="new">Newest first</option>
+                <option value="name">Name</option>
+                <option value="size">Largest first</option></select
+              ><span id="fileCount"></span>
+            </div>
+          </section>
+          <section id="content"></section>
+          <div id="reply" hidden><button title="Cancel reply">✕</button><span></span></div>
+          <form id="message" hidden>
+            <input required maxlength="5000" placeholder="Send a message…" aria-label="Message" /><button
+              class="primary"
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      </main>
+      <section id="learn" hidden>
+        <div class="row">
+          <strong>Learn Nexus</strong><button class="dismiss" aria-label="Close lessons">✕</button>
+        </div>
+        <button id="practice">Create practice space</button>
+        <div class="lesson">
+          <small></small>
+          <h3></h3>
+          <p class="try"></p>
+          <details open>
+            <summary>How it works</summary>
+            <p class="why"></p>
+          </details>
+          <details id="quiz">
+            <summary>Check your understanding</summary>
+            <p></p>
+            <div></div>
+            <output aria-live="polite"></output>
+          </details>
+          <div class="row">
+            <button class="previous">Back</button><button class="next">Next lesson →</button>
+          </div>
+        </div>
+        <div class="row"><strong>Live requests</strong><button class="clear">Clear</button></div>
+        <ol></ol>
+      </section>
+    </div>
+    <input type="file" id="upload" multiple hidden />
+    <dialog id="fileView">
+      <div class="row">
+        <h2></h2>
+        <button aria-label="Close">✕</button>
+      </div>
+      <div id="fileContent"></div>
+      <a download>Download</a>
+    </dialog>
+    <dialog id="item">
+      <form id="editor">
+        <div class="row">
+          <h2></h2>
+          <button type="button" id="copyLink">Copy link</button
+          ><button type="button" id="close" aria-label="Close">✕</button>
+        </div>
+        <section id="conflict" hidden>
+          <strong>This item changed while you were editing.</strong>
+          <p>Your draft is still here. Save it as a new item or load the latest version.</p>
+          <button type="button" id="keepDraft">Save a copy</button
+          ><button type="button" id="loadFresh">Load latest</button>
+        </section>
+        <label>Title<input name="title" required maxlength="180" /></label>
+        <div id="fields">
+          <label
+            >Status<select name="stage">
+              <option>To do</option>
+              <option>In progress</option>
+              <option>Done</option>
+            </select></label
+          >
+          <label
+            >Priority<select name="priority">
+              <option>Normal</option>
+              <option>High</option>
+              <option>Low</option>
+            </select></label
+          >
+          <label>Assigned to<select name="assignee"></select></label>
+          <label>Due date<input type="date" name="due" /></label>
+        </div>
+        <div id="docOptions" hidden>
+          <label id="templates"
+            >Start from a template<select id="template">
+              <option value="">Blank document</option>
+              <option value="brief">Project brief</option>
+              <option value="meeting">Meeting notes</option>
+              <option value="decision">Decision log</option>
+              <option value="bug">Bug report</option>
+            </select></label
+          >
+          <div class="docTools">
+            <button id="previewDoc" type="button">Preview</button
+            ><button type="button" id="downloadDoc">Download .md</button><span id="words"></span>
+          </div>
+        </div>
+        <label id="bodyLabel">Details<textarea name="body" maxlength="50000"></textarea></label>
+        <article id="rendered" class="preview" hidden></article>
+        <section id="extras">
+          <div id="source"></div>
+          <details id="steps">
+            <summary>Checklist <span></span></summary>
+            <div id="checks"></div>
+            <button type="button" id="checkAdd">+ Add step</button>
+          </details>
+          <details id="links">
+            <summary>Attach workspace files <span></span></summary>
+            <div></div>
+          </details>
+        </section>
+        <label id="history" hidden>Version history<select name="revision"></select></label>
+        <div class="row">
+          <button id="remove" type="button">Delete</button
+          ><button id="live" type="button" hidden>Write live</button
+          ><button class="primary">Save</button>
+        </div>
+      </form>
+      <section id="discussion" hidden>
+        <h3>Discussion</h3>
+        <div id="comments"></div>
+        <form id="comment">
+          <input
+            maxlength="3000"
+            aria-label="Comment"
+            placeholder="Add a comment or @mention…"
+            required
+          /><button class="primary">Post</button>
+        </form>
+      </section>
+    </dialog>
+    <dialog id="myWork" aria-label="My work">
+      <div class="row">
+        <h2>My work</h2>
+        <button aria-label="Close">✕</button>
+      </div>
+      <p>Assignments across your workspaces</p>
+      <div id="totals"></div>
+      <div id="myFilters">
+        <select aria-label="Workspace filter"></select
+        ><select aria-label="Assignment status">
+          <option value="open">Open tasks</option>
+          <option value="today">Due today</option>
+          <option value="late">Overdue</option>
+          <option value="done">Completed</option>
+          <option value="all">All tasks</option>
+        </select>
+      </div>
+      <section></section>
+    </dialog>
+    <dialog id="account">
+      <div class="row">
+        <h2>Account</h2>
+        <button id="accountClose" aria-label="Close">✕</button>
+      </div>
+      <p id="accountName"></p>
+      <label
+        >Appearance on this browser<select id="theme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="system">Use system setting</option>
+        </select></label
+      >
+      <button id="others">Sign out other sessions</button>
+      <details>
+        <summary>Change password</summary>
+        <form id="password">
+          <label
+            >Current password<input
+              type="password"
+              name="current"
+              required
+              autocomplete="current-password"
+              maxlength="128"
+          /></label>
+          <label
+            >New password<input
+              type="password"
+              name="next"
+              required
+              minlength="8"
+              maxlength="128"
+              autocomplete="new-password"
+          /></label>
+          <button class="primary">Update and sign out other sessions</button>
+        </form>
+      </details>
+      <details>
+        <summary>Export workspace data</summary>
+        <p>
+          Download the current workspace as JSON. Includes visible messages, tasks, documents, comments,
+          members and file names. File contents and past versions are excluded.
+        </p>
+        <button id="export">Download JSON</button>
+      </details>
+      <output id="accountResult" role="status"></output>
+    </dialog>
+    <dialog id="writer">
+      <div class="row">
+        <h2></h2>
+        <button class="toggle">Preview</button><button class="exit primary">Done</button>
+      </div>
+      <div class="row"><output aria-live="polite"></output><span class="participants"></span></div>
+      <button type="button" id="rescue" hidden>Download disconnected draft</button>
+      <div id="formatting" class="docTools">
+        <button data-format="heading">Heading</button
+        ><button data-format="bold"><strong>Bold</strong></button
+        ><button data-format="italic"><em>Italic</em></button><button data-format="list">List</button
+        ><button data-format="code">Code</button><span id="liveWords"></span>
+      </div>
+      <div class="writing"></div>
+      <article class="preview" hidden></article>
+    </dialog>
+    <dialog id="lookup">
+      <div class="row">
+        <h2></h2>
+        <button aria-label="Close">✕</button>
+      </div>
+      <input
+        type="search"
+        id="query"
+        placeholder="Search titles, messages, notes, or NX-…"
+        aria-label="Search all items"
+      />
+      <button id="mark" hidden>Mark all as read</button>
+      <div id="results"></div>
+    </dialog>
+    <dialog id="team">
+      <form id="membership">
+        <div class="row">
+          <h2></h2>
+          <button type="button" aria-label="Close">✕</button>
+        </div>
+        <p></p>
+        <label><span></span><input name="name" required maxlength="40" /></label>
+        <label id="role"
+          >Access<select name="role">
+            <option value="editor">Editor · can change shared content</option>
+            <option value="viewer">Viewer · read and download only</option>
+          </select></label
+        ><button class="primary"></button>
+      </form>
+    </dialog>
+    <dialog id="renew" aria-labelledby="renewTitle">
+      <h2 id="renewTitle">Session ended</h2>
+      <p>Sign in again to recover this draft as a new item. Keep this tab open until you save it.</p>
+      <form id="renewForm">
+        <label>Username<input name="name" autocomplete="username" readonly /></label>
+        <label
+          >Password<input name="password" required type="password" autocomplete="current-password"
+        /></label>
+        <div class="row">
+          <button type="button" id="abandon">Discard draft</button
+          ><button class="primary">Sign in</button>
+        </div>
+      </form>
+    </dialog>
+    <div id="error" role="alert" hidden></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+.data/
+.test*/
+.browser*/
+node_modules/
+.preview*/
+.preview-*.png
+.backups/
+.restore-*/
+dist/
