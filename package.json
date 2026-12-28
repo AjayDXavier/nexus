@@ -15,33 +15,38 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.5",
     "dompurify": "^3.5.2",
-    "lib0": "^0.2.121",
     "marked": "^18.4.4",
     "ws": "^8.23.4",
     "y-codemirror.next": "^0.3.6",
-    "y-protocols": "^1.0.7",
     "yjs": "^13.6.33"
   },
   "name": "nexus",
   "version": "0.3.0",
   "type": "module",
   "scripts": {
-    "start": "node server.mjs",
-    "build": "esbuild writer.js --bundle --format=esm --outfile=writer.bundle.js --minify",
-    "test": "node test.mjs && node migration.test.mjs && node browser.test.mjs && node restart.test.mjs && node collaboration.test.mjs",
-    "backup": "node backup.mjs backup",
-    "restore": "node backup.mjs restore",
-    "package": "node package-app.mjs",
-    "lint": "eslint .",
-    "accessibility": "node accessibility.test.mjs",
-    "format": "prettier --write \"*.js\" \"*.mjs\" index.html style.css package.json",
-    "soak": "node soak.test.mjs",
-    "verify": "npm run build && npm run lint && npm test && npm run accessibility && npm run volume && npm run package && node package.test.mjs",
-    "tour": "node tour.mjs",
-    "volume": "node volume.test.mjs"
+    "start": "node server/server.mjs",
+    "build": "esbuild client/writer.js --bundle --format=esm --outfile=client/writer.bundle.js --minify",
+    "test": "node tests/api.test.mjs && node tests/migration.test.mjs && node tests/browser.test.mjs && node tests/restart.test.mjs && node tests/collaboration.test.mjs",
+    "backup": "node scripts/backup.mjs backup",
+    "restore": "node scripts/backup.mjs restore",
+    "package": "node scripts/package-app.mjs",
+    "lint": "eslint --config scripts/eslint.config.js client server scripts tests",
+    "accessibility": "node tests/accessibility.test.mjs",
+    "format": "prettier --write --ignore-path .gitignore client server scripts tests package.json",
+    "soak": "node tests/soak.test.mjs",
+    "verify": "npm run build && npm run lint && npm test && npm run accessibility && npm run volume && npm run package && node tests/package.test.mjs",
+    "volume": "node tests/volume.test.mjs",
+    "prestart": "npm run build"
   },
   "private": true,
   "engines": {
     "node": ">=24"
+  },
+  "description": "Local collaboration workspace with real-time documents, shared tasks, chat and files.",
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "printWidth": 105,
+    "trailingComma": "none"
   }
 }

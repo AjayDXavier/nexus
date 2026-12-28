@@ -45,8 +45,13 @@ try {
     await copy(resolve(process.argv[3]), join(folder, 'workspace.db'))
     console.log('Restored copy in ' + folder)
     console.log('To inspect it in PowerShell, run the following from this directory.')
-    console.log("$env:NEXUS_DIR='.restore-" + stamp + "'; $env:PORT='3211'; node server.mjs")
-  } else throw Error('Use node backup.mjs backup or node backup.mjs restore <backup-file>.')
+    console.log(
+      "$env:NEXUS_DIR='.restore-" +
+        stamp +
+        "'; $env:PORT='3211'; node " +
+        (existsSync('nexus.cjs') ? 'nexus.cjs' : 'server/server.mjs')
+    )
+  } else throw Error('Choose backup or restore <backup-file>.')
 } catch (e) {
   console.error(e.message)
   process.exitCode = 1

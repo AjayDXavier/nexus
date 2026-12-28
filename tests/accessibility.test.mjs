@@ -4,7 +4,7 @@ import { once } from 'node:events'
 import { mkdtempSync, rmSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const folder = mkdtempSync('.test-access-')
-const proc = spawn(process.execPath, ['server.mjs'], {
+const proc = spawn(process.execPath, ['server/server.mjs'], {
   env: { ...process.env, NEXUS_DIR: folder, PORT: '0' }
 })
 const url = (await once(proc.stdout, 'data'))[0].toString().trim().split(' ').pop()

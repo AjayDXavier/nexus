@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 const rounds = Number(process.argv[2] || 12)
 const interval = Number(process.argv[3] || 10000)
 const folder = mkdtempSync('.test-soak-')
-const proc = spawn(process.execPath, ['server.mjs'], {
+const proc = spawn(process.execPath, ['server/server.mjs'], {
   env: { ...process.env, PORT: '0', NEXUS_DIR: folder }
 })
 const url = (await once(proc.stdout, 'data'))[0].toString().trim().split(' ').pop()

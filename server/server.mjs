@@ -121,7 +121,7 @@ const server = createServer(async (req, res) => {
     check(req.headers.host === '127.0.0.1:' + server.address().port, 'Use the printed local URL.', 403)
     if (Object.hasOwn(assets, path)) {
       res.setHeader('Content-Type', assets[path] + '; charset=utf-8')
-      return res.end(readFileSync('.' + (path === '/' ? '/index.html' : path)))
+      return res.end(readFileSync('./client' + (path === '/' ? '/index.html' : path)))
     }
     const key = req.headers.cookie?.match(/(?:^|; *)nexus=([a-f0-9]+)/)?.[1]
     if (req.method === 'GET') {

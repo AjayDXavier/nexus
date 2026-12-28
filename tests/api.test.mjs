@@ -5,7 +5,7 @@ import { mkdtempSync, rmSync } from 'node:fs'
 const folder = mkdtempSync('.test-')
 let proc, url
 async function start() {
-  proc = spawn(process.execPath, ['server.mjs'], {
+  proc = spawn(process.execPath, ['server/server.mjs'], {
     env: { ...process.env, PORT: '0', NEXUS_DIR: folder }
   })
   url = (await once(proc.stdout, 'data'))[0].toString().trim().split(' ').pop()

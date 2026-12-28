@@ -7,7 +7,7 @@ import assert from 'node:assert/strict'
 import { scryptSync } from 'node:crypto'
 
 const folder = resolve(mkdtempSync('.test-migrate-'))
-const script = resolve('backup.mjs')
+const script = resolve('scripts/backup.mjs')
 const env = { ...process.env, PORT: '0', NEXUS_DIR: folder, NEXUS_BACKUPS: folder }
 let proc
 try {
@@ -21,7 +21,7 @@ try {
  `)
   db.prepare("INSERT INTO users VALUES('alex','salt',?)").run(scryptSync('password1', 'salt', 64))
   db.close()
-  proc = spawn(process.execPath, ['server.mjs'], { env })
+  proc = spawn(process.execPath, ['server/server.mjs'], { env })
   const url = (await once(proc.stdout, 'data'))[0].toString().trim().split(' ').pop()
   const login = await fetch(url + '/login', {
     method: 'POST',

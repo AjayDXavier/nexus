@@ -1,9 +1,0 @@
-writer.bundle.js
-package-lock.json
-dist
-node_modules
-.data
-.test*
-.backups
-.restore*
-.preview*

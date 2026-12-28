@@ -4,7 +4,7 @@ import { once } from 'node:events'
 import { mkdtempSync, rmSync } from 'node:fs'
 import assert from 'node:assert/strict'
 const folder = mkdtempSync('.test-')
-const proc = spawn(process.execPath, ['server.mjs'], {
+const proc = spawn(process.execPath, ['server/server.mjs'], {
   env: { ...process.env, NEXUS_DIR: folder, PORT: '0' }
 })
 let browser

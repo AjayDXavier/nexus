@@ -1,7 +1,7 @@
 import { unzipSync } from 'fflate'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
-import { mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
@@ -17,17 +17,18 @@ try {
   }
   for (const path of [
     'README.md',
-    'app.js',
-    'server.mjs',
-    'writer.js',
+    'client/app.js',
+    'server/server.mjs',
+    'client/writer.js',
     'package-lock.json',
-    'guide/learn.png'
+    'docs/board.png'
   ])
     assert(source['Nexus-source/' + path])
   const files = unzipSync(readFileSync('dist/Nexus-local.zip'))
+  mkdirSync(join(folder, 'client'))
   for (const [name, bytes] of Object.entries(files)) {
-    if (name === 'Nexus/') continue
-    assert.match(name, /^Nexus\/[a-zA-Z][\w.-]+$/)
+    if (name === 'Nexus/' || name === 'Nexus/client/') continue
+    assert.match(name, /^Nexus\/(?:client\/)?[a-zA-Z][\w.-]+$/)
     assert(!name.endsWith('.db'))
     writeFileSync(join(folder, name.slice(6)), bytes)
   }

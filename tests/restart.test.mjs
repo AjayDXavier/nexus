@@ -7,7 +7,7 @@ const folder = mkdtempSync('.test-restart-')
 let server, url, browser
 async function start() {
   const PORT = url ? new URL(url).port : '0'
-  server = spawn(process.execPath, ['server.mjs'], {
+  server = spawn(process.execPath, ['server/server.mjs'], {
     env: { ...process.env, PORT, NEXUS_DIR: folder, NEXUS_OPEN: '0' }
   })
   url = (await once(server.stdout, 'data'))[0].toString().trim().split(' ').pop()

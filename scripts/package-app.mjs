@@ -1,17 +1,17 @@
-import { browserFiles } from './assets.mjs'
+import { browserFiles } from '../server/assets.mjs'
 import { build } from 'esbuild'
 import { zipSync, strToU8 } from 'fflate'
 import { readFileSync, writeFileSync, mkdirSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 // Package only explicitly listed assets. Account data, uploads and backups stay out.
-const assets = [
-  ...browserFiles.filter((name) => name !== 'writer.bundle.js'),
-  'Start.cmd',
-  'backup.mjs',
-  'QUICKSTART.md'
-]
-const members = Object.fromEntries(assets.map((path) => [path, readFileSync(path)]))
+const clientFiles = browserFiles.filter((name) => name !== 'writer.bundle.js')
+const members = {
+  'Start.cmd': readFileSync('Start.cmd'),
+  'backup.mjs': readFileSync('scripts/backup.mjs'),
+  'QUICKSTART.md': readFileSync('docs/portable.md')
+}
+for (const file of clientFiles) members['client/' + file] = readFileSync('client/' + file)
 const packages = new Set()
 async function bundle(entry, filename, platform, format) {
   const output = await build({
@@ -31,8 +31,8 @@ async function bundle(entry, filename, platform, format) {
     if (match) packages.add(match[1])
   }
 }
-await bundle('server.mjs', 'nexus.cjs', 'node', 'cjs')
-await bundle('writer.js', 'writer.bundle.js', 'browser', 'esm')
+await bundle('server/server.mjs', 'nexus.cjs', 'node', 'cjs')
+await bundle('client/writer.js', 'client/writer.bundle.js', 'browser', 'esm')
 const notices = []
 for (const folder of [...packages].sort()) {
   const pkg = JSON.parse(readFileSync(join(folder, 'package.json'), 'utf8'))
@@ -53,42 +53,33 @@ console.log(
 
 // Keep a second archive for learning and development. Include only reviewed project files.
 const sources = [
-  ...browserFiles.filter((name) => name !== 'writer.bundle.js'),
+  ...clientFiles.map((file) => 'client/' + file),
+  'client/writer.js',
+  ...['server', 'assets', 'accounts', 'live', 'workspace', 'practice'].map(
+    (name) => 'server/' + name + '.mjs'
+  ),
+  ...[
+    'api',
+    'accessibility',
+    'browser',
+    'collaboration',
+    'migration',
+    'restart',
+    'soak',
+    'volume',
+    'package'
+  ].map((name) => 'tests/' + name + '.test.mjs'),
+  'scripts/package-app.mjs',
+  'scripts/backup.mjs',
+  'scripts/eslint.config.js',
+  'docs/board.png',
+  'docs/portable.md',
+  'docs/architecture.md',
   'Start.cmd',
-  'writer.js',
-  'assets.mjs',
-  'server.mjs',
-  'workspace.mjs',
-  'accounts.mjs',
-  'live.mjs',
-  'practice.mjs',
-  'backup.mjs',
   'package.json',
   'package-lock.json',
-  'package-app.mjs',
-  'eslint.config.js',
-  '.prettierignore',
-  '.prettierrc',
   '.gitignore',
-  'test.mjs',
-  'accessibility.test.mjs',
-  'browser.test.mjs',
-  'collaboration.test.mjs',
-  'migration.test.mjs',
-  'restart.test.mjs',
-  'soak.test.mjs',
-  'volume.test.mjs',
-  'package.test.mjs',
-  'tour.mjs',
-  'guide/board.png',
-  'guide/chat.png',
-  'guide/learn.png',
-  'guide/writing.png',
   'README.md',
-  'HOW-IT-WORKS.md',
-  'QUICKSTART.md',
-  'TOUR.md',
-  'VERIFICATION.md',
   '.github/workflows/verify.yml'
 ]
 const sourceFiles = Object.fromEntries(sources.map((path) => [path, readFileSync(path)]))

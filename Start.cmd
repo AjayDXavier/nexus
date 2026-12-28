@@ -6,11 +6,12 @@ where node >nul 2>&1
 if errorlevel 1 goto neednode
 node -e "process.exit(parseInt(process.versions.node,10)>=24?0:1)"
 if errorlevel 1 goto neednode
-if exist server.mjs (
+if exist server\server.mjs (
  if not exist node_modules\ws\package.json goto setup
  if not exist node_modules\yjs\package.json goto setup
- if not exist writer.bundle.js goto setup
- node server.mjs
+ if not exist client\writer.bundle.js call npm.cmd run build
+ if not exist client\writer.bundle.js goto setup
+ node server\server.mjs
 ) else (
  node nexus.cjs
 )
